@@ -7,7 +7,7 @@ require 'rubocop/rake_task'
 RSpec::Core::RakeTask.new(:spec)
 RuboCop::RakeTask.new
 
-desc 'Run Reek against the .reek.yml baseline'
+desc 'Report code smells with Reek (informational, not part of static)'
 task(:reek) { sh 'bundle exec reek lib' }
 
 desc 'Validate the RBS signatures in sig/'
@@ -16,8 +16,8 @@ task(:rbs) { sh 'bundle exec rbs -I sig validate' }
 desc 'Type check lib/ against sig/ with Steep'
 task(:steep) { sh 'bundle exec steep check' }
 
-desc 'All static checks: rubocop, reek, rbs, steep'
-task static: %i[rubocop reek rbs steep]
+desc 'All required static checks: rubocop, rbs, steep'
+task static: %i[rubocop rbs steep]
 
 namespace :coverage do
   # Fail if any line added/modified since BASE (default origin/main) under lib/

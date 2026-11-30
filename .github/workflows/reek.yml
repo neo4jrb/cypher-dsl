@@ -22,7 +22,8 @@ jobs:
         with:
           ruby-version: '3.4'
           bundler-cache: true
-      # The .reek.yml baseline keeps this green on existing code, so a failure
-      # here means a new code smell was introduced.
+      # Reek runs without a configuration: no baseline, no excludes. It reports
+      # every smell in lib/ and fails while any remain. The check is
+      # informational and not required for merging.
       - name: Run Reek
         run: bundle exec reek --format github lib

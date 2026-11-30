@@ -152,7 +152,8 @@ up automatically; the library itself is type checked against them in CI.
 ```sh
 bundle install
 bundle exec rake            # specs + all static checks
-bundle exec rake static     # rubocop, reek, rbs validate, steep check
+bundle exec rake static     # rubocop, rbs validate, steep check
+bundle exec rake reek       # code smells (informational)
 COVERAGE=1 bundle exec rspec && bundle exec rake coverage:enforce
 ```
 

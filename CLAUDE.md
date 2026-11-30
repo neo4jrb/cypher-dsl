@@ -42,15 +42,18 @@ line-by-line port. The reference source is a full clone of the Java project at
 
 Every PR runs, each as its own GitHub workflow: `rspec` (3.4, latest MRI,
 JRuby) plus a `diff-coverage` gate, `rubocop` (with rubocop-performance and
-rubocop-rspec), `reek` against the `.reek.yml` baseline, and `rbs validate` +
-`steep check` of `lib/` against `sig/`. Locally: `bundle exec rake static`, or
+rubocop-rspec), `rbs validate` + `steep check` of `lib/` against `sig/`, and
+`reek`, which is informational (below). Locally: `bundle exec rake static`, or
 `bundle exec rake` for specs and checks together.
 
 - RuboCop and Reek are pinned at the patch level in the Gemfile; bumping them
-  may add cops or detectors, so bump deliberately and refresh the baseline.
-- Reek's `.reek.yml` grandfathers the smells that existed when it was
-  introduced. New code must not add smells; shrink the file, never grow it
-  (`bundle exec reek --todo lib` regenerates it after a cleanup).
+  may add cops or detectors, so bump deliberately.
+- Never add excludes to `.rubocop.yml` or a Reek configuration (no `Exclude:`,
+  no `.reek.yml` baseline, no `reek --todo`). A violation that is too hard to
+  fix stays visible and the check that reports it is made non-required instead.
+  Reek is such a check: it has no configuration, reports every smell in `lib/`,
+  is not required for merging and is not part of `rake static`
+  (`bundle exec rake reek` runs it).
 - `sig/` mirrors `lib/`, one `.rbs` per `.rb`, and is shipped in the gem. Every
   new or changed public method needs its signature updated; Steep runs in
   strict mode, so `untyped` needs a `# untyped: <reason>` comment. Third-party

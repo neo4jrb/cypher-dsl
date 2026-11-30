@@ -27,8 +27,7 @@ Each check is its own workflow, so a failure names the tool at fault.
 | Reek | `bundle exec reek lib` | no code smell beyond the `.reek.yml` baseline |
 | Types | `bundle exec rbs -I sig validate` and `bundle exec steep check` | `sig/` is valid, `lib/` and `typecheck/usage.rb` type check against it (strict) |
 
-Run them all locally with `bundle exec rake static` (on JRuby without the
-type checks, whose gems are MRI-only).
+Run them all locally with `bundle exec rake static`.
 
 ## Specs
 

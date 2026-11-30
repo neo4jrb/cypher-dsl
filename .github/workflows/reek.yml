@@ -1,0 +1,29 @@
+name: Reek
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore: [ '**/*.md', 'lib/cypher_dsl/version.rb' ]
+  pull_request:
+    paths-ignore: [ '**/*.md', 'lib/cypher_dsl/version.rb' ]
+
+permissions:
+  contents: read
+
+jobs:
+  reek:
+    name: reek
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      # Reek runs without a configuration: no baseline, no excludes. It reports
+      # every smell in lib/ and fails while any remain. The check is
+      # informational and not required for merging.
+      - name: Run Reek
+        run: bundle exec reek --format github lib
